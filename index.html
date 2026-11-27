@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Wie spät ist es? 🦇</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦇</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#07050b; --plum:#1a0f26; --violet:#4b2a6b; --amethyst:#8e5bc4;
+  --blood:#b3122b; --rose:#e0344f; --silver:#cfc9dc; --muted:#8b8299;
+  --gothic:"UnifrakturCook","Old English Text MT","Palatino Linotype",Georgia,serif;
+  --serif:"Cinzel","Palatino Linotype",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--silver);font-family:var(--serif);
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -5%,rgba(142,91,196,.35),transparent 70%),
+    radial-gradient(ellipse 70% 40% at 50% 110%,rgba(179,18,43,.28),transparent 70%),
+    radial-gradient(circle at 20% 30%,rgba(75,42,107,.25),transparent 40%),
+    var(--void);
+  display:flex;justify-content:center;padding:24px 16px 40px;
+}
+main{width:100%;max-width:460px;text-align:center}
+.sub{letter-spacing:.35em;font-size:.7rem;color:var(--amethyst);text-transform:uppercase}
+h1{font-family:var(--gothic);font-weight:700;font-size:2.5rem;margin:.1em 0 .1em;color:var(--silver);
+  text-shadow:0 0 18px rgba(142,91,196,.8),0 2px 0 #000}
+.divider{color:var(--blood);letter-spacing:.6em;margin:.2em 0 1.1em;font-size:.9rem}
+
+.picker{display:inline-flex;flex-direction:column;gap:.35em;align-items:center}
+.picker label{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+input[type=time]{
+  font-family:var(--serif);font-size:1.7rem;letter-spacing:.1em;padding:.35em .7em;color:var(--silver);
+  background:linear-gradient(#150c1f,#0c0713);border:1px solid var(--blood);border-radius:4px;
+  box-shadow:0 0 0 3px rgba(179,18,43,.15),0 0 18px rgba(179,18,43,.35),inset 0 0 12px rgba(0,0,0,.8);
+  outline:none;
+}
+input[type=time]:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(224,52,79,.25),0 0 24px rgba(224,52,79,.5)}
+
+.card{
+  position:relative;margin-top:22px;padding:18px;border-radius:6px;
+  background:linear-gradient(160deg,rgba(35,20,52,.92),rgba(12,7,19,.95));
+  border:1px solid var(--violet);
+  box-shadow:0 0 0 1px #000,0 0 30px rgba(142,91,196,.18),inset 0 0 40px rgba(0,0,0,.6);
+}
+.card::before,.card::after{content:"✠";position:absolute;color:var(--blood);font-size:.9rem;top:-.62em;background:var(--void);padding:0 .35em}
+.card::before{left:14px}.card::after{right:14px}
+
+svg{width:100%;max-width:330px;height:auto;filter:drop-shadow(0 0 16px rgba(142,91,196,.45))}
+.hand{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-origin:100px 100px}
+.glow{filter:drop-shadow(0 0 3px var(--rose))}
+.num{font-family:var(--serif);font-size:12px;font-weight:600;fill:var(--silver);text-anchor:middle}
+.flicker{animation:flick 4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.82}50%{opacity:.95}70%{opacity:.75}}
+
+.digi{font-family:var(--gothic);font-size:2.2rem;color:var(--rose);text-shadow:0 0 14px rgba(224,52,79,.7);margin:0 0 .3em}
+ul{list-style:none;padding:0;margin:0;text-align:left}
+li{padding:.8em .5em .8em 1.8em;border-top:1px solid rgba(142,91,196,.3);font-size:1.08rem;position:relative}
+li:first-child{border-top:0}
+li::before{content:"🦇";position:absolute;left:.3em;top:.78em;font-size:.85rem;filter:grayscale(.3)}
+li small{display:block;margin-top:.15em;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--amethyst)}
+.foot{margin-top:26px;font-size:.7rem;letter-spacing:.3em;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.hand{transition:none}.flicker{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sub">Deutsche Uhrzeit</div>
+  <h1>Wie spät ist es?</h1>
+  <div class="divider">✠ ✠ ✠</div>
+
+  <div class="picker">
+    <label for="t">Uhrzeit wählen</label>
+    <input type="time" id="t" value="13:45">
+  </div>
+
+  <div class="card"><svg id="clock" viewBox="0 0 200 200" role="img" aria-label="Analoge Uhr"></svg></div>
+
+  <div class="card">
+    <div class="digi" id="digi"></div>
+    <ul id="out"></ul>
+  </div>
+  <div class="foot">MEMENTO TEMPUS</div>
+</main>
+
+<script>
+const ONES=["null","ein","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+const TENS={20:"zwanzig",30:"dreißig",40:"vierzig",50:"fünfzig"};
+const num=n=>{if(n<20)return ONES[n];const u=n%10,t=n-u;return u===0?TENS[t]:ONES[u]+"und"+TENS[t]};
+const hw=h=>{h=h%12||12;return h===1?"eins":ONES[h]};
+
+function phrases(h,m){
+  const h12=h%12||12, nx=(h+1)%12||12, p=[];
+  const L=(s,k)=>p.push({s:`Es ist ${s}.`,k});
+  L(m===0?`${num(h12)} Uhr`:`${num(h12)} Uhr ${num(m)}`,"digital");
+  if(m===15){L(`${num(15)} nach ${hw(h)}`,"nach");L(`viertel nach ${hw(h)}`,"umgangssprachlich")}
+  else if(m===45){L(`${num(15)} vor ${hw(nx)}`,"vor");L(`viertel vor ${hw(nx)}`,"umgangssprachlich")}
+  else if(m===30){L(`halb ${hw(nx)}`,"umgangssprachlich");L(`${num(30)} nach ${hw(h)}`,"selten")}
+  else if(m===25){L(`${num(25)} nach ${hw(h)}`,"nach");L(`fünf vor halb ${hw(nx)}`,"umgangssprachlich")}
+  else if(m===35){L(`${num(25)} vor ${hw(nx)}`,"vor");L(`fünf nach halb ${hw(nx)}`,"umgangssprachlich")}
+  else if(m>0&&m<30)L(`${num(m)} nach ${hw(h)}`,"nach");
+  else if(m>30)L(`${num(60-m)} vor ${hw(nx)}`,"vor");
+  return p.slice(0,3);
+}
+
+const ROMAN=["","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+function pt(a,r){const x=a*Math.PI/180;return[100+r*Math.sin(x),100-r*Math.cos(x)]}
+
+function buildClock(){
+  let s=`<defs>
+    <radialGradient id="face" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2b1741"/><stop offset=".75" stop-color="#120a1c"/><stop offset="1" stop-color="#07050b"/></radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0344f"/><stop offset=".5" stop-color="#6d0f20"/><stop offset="1" stop-color="#e0344f"/></linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="98" fill="none" stroke="url(#ring)" stroke-width="4"/>
+  <circle cx="100" cy="100" r="93.5" fill="url(#face)" stroke="#cfc9dc" stroke-width="1"/>
+  <circle cx="100" cy="100" r="64" fill="none" stroke="#4b2a6b" stroke-width=".6" stroke-dasharray="1.5 3"/>
+  <g class="flicker" fill="#cfc9dc">
+    <path d="M100 128a11 11 0 1 0 8 18a9 9 0 1 1-8-18z" opacity=".9"/>
+    <circle cx="82" cy="134" r="1.1"/><circle cx="118" cy="128" r=".9"/><circle cx="124" cy="146" r="1.2"/>
+    <circle cx="76" cy="148" r=".8"/>
+  </g>`;
+  for(let i=0;i<60;i++){
+    const big=i%5===0,[a,b]=pt(i*6,big?83:88),[c,d]=pt(i*6,92);
+    s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${big?'#b3122b':'#8e5bc4'}" stroke-width="${big?2.4:.8}"/>`;
+  }
+  for(let i=1;i<=12;i++){const[x,y]=pt(i*30,71);s+=`<text class="num" x="${x}" y="${y+4}">${ROMAN[i]}</text>`}
+  s+=`
+  <g class="hand" id="hh"><path d="M100 46 L103.5 62 L102 100 L100 108 L98 100 L96.5 62 Z" fill="#cfc9dc" stroke="#07050b" stroke-width=".8"/>
+     <circle cx="100" cy="44" r="3.2" fill="#07050b" stroke="#cfc9dc" stroke-width="1.2"/></g>
+  <g class="hand glow" id="mh"><path d="M100 18 L102.6 100 L100 112 L97.4 100 Z" fill="#e0344f" stroke="#07050b" stroke-width=".6"/></g>
+  <circle cx="100" cy="100" r="7" fill="#07050b" stroke="#cfc9dc" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="2.6" fill="#e0344f"/>`;
+  document.getElementById("clock").innerHTML=s;
+}
+
+let lastM=0,lastH=0;
+function setHands(h,m){
+  // keep rotation continuous so hands never spin backwards across 12
+  let ma=m*6, ha=(h%12)*30+m*.5;
+  const fix=(a,prev)=>{while(a-prev>180)a-=360;while(prev-a>180)a+=360;return a};
+  ma=fix(ma,lastM);ha=fix(ha,lastH);lastM=ma;lastH=ha;
+  document.getElementById("mh").style.transform=`rotate(${ma}deg)`;
+  document.getElementById("hh").style.transform=`rotate(${ha}deg)`;
+}
+
+function update(){
+  const v=document.getElementById("t").value||"00:00";
+  const[h,m]=v.split(":").map(Number);
+  setHands(h,m);
+  document.getElementById("digi").textContent=v;
+  document.getElementById("out").innerHTML=phrases(h,m).map(o=>`<li>${o.s}<small>${o.k}</small></li>`).join("");
+}
+buildClock();
+document.getElementById("t").addEventListener("input",update);
+update();
+</script>
+</body>
+</html>
